@@ -1,81 +1,142 @@
-# TP12 - Character Manager Sprint #5
+# Character Manager
 
-## Layout, UI Responsif & Analisis MVC
+Aplikasi Java berbasis GUI menggunakan Java Swing untuk mengelola data karakter game.
 
-### 1. Deskripsi
+Project ini dikembangkan sebagai bagian dari mata kuliah Java Visual
+Universitas Prima Indonesia.
 
-Pada Sprint #5, aplikasi Character Manager dikembangkan
-dengan menggunakan BorderLayout, BoxLayout, GridLayout,
-dan JScrollPane.
+---
 
-Tujuan pengembangan ini adalah membuat tampilan aplikasi
-lebih responsif ketika ukuran jendela berubah.
+## Informasi Project
 
-### 2. Implementasi Layout
+- Project: Character Manager
+- Sprint: #6
+- Tugas: TP14 - Form Input, Validasi & Analisis MVC
+- Bahasa Pemrograman: Java
+- GUI Framework: Java Swing
+- JDK: 17+
+- Arsitektur: Model-View-Controller (MVC)
 
-Aplikasi menggunakan empat wilayah BorderLayout:
+---
 
-| Wilayah | Komponen | Fungsi |
+## Fitur Aplikasi
+
+1. Menampilkan daftar karakter.
+2. Menambahkan karakter baru melalui form.
+3. Memilih tipe karakter:
+   - WARRIOR
+   - MAGE
+   - ARCHER
+4. Mengatur level karakter dari 1 sampai 99.
+5. Memvalidasi nama karakter.
+6. Mencegah penggunaan nama karakter yang sama.
+7. Membatasi level MAGE maksimal 60.
+8. Menampilkan pesan kesalahan dan keberhasilan.
+9. Memperbarui daftar karakter secara langsung setelah penambahan.
+
+---
+
+## Struktur Folder
+
+src/
+└── com/unpri/charactermanager/
+    ├── Main.java
+    ├── model/
+    │   ├── Character.java
+    │   ├── CharacterManager.java
+    │   └── CharacterType.java
+    └── view/
+        ├── AppTheme.java
+        ├── MainWindow.java
+        └── CharacterFormPanel.java
+
+---
+
+## Sistem Validasi
+
+### 1. Validasi pada View
+
+Validasi dilakukan sebelum data dikirim ke Model.
+
+Urutan validasi nama:
+
+1. Nama tidak boleh kosong.
+2. Nama maksimal 20 karakter.
+3. Nama tidak boleh memiliki spasi ganda.
+4. Nama hanya boleh menggunakan huruf, spasi, tanda hubung, dan apostrof.
+5. Nama tidak boleh sama dengan karakter yang sudah terdaftar.
+
+### 2. Validasi pada Model
+
+Model bertugas menjaga aturan bisnis aplikasi.
+
+Aturan validasi:
+
+- Nama karakter tidak boleh kosong.
+- Tipe karakter tidak boleh null.
+- Level karakter harus berada pada rentang 1–99.
+- Karakter MAGE memiliki level maksimal 60.
+- Nama karakter tidak boleh duplikat.
+
+Validasi Model tetap diperlukan agar aturan bisnis tidak hanya bergantung pada tampilan aplikasi.
+
+---
+
+## Pengujian Aplikasi
+
+| No. | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| NORTH | Header dan statistik | Menampilkan judul dan statistik karakter |
-| CENTER | JScrollPane | Menampilkan daftar karakter |
-| EAST | Legend Panel | Menjelaskan warna berdasarkan role |
-| SOUTH | Status Bar | Menampilkan status dan versi aplikasi |
+| 1 | Nama dikosongkan | Pesan nama wajib diisi |
+| 2 | Nama lebih dari 20 karakter | Pesan batas karakter |
+| 3 | Nama menggunakan angka | Pesan format tidak valid |
+| 4 | Nama menggunakan spasi ganda | Pesan format tidak valid |
+| 5 | Nama karakter duplikat | Pesan nama sudah digunakan |
+| 6 | Level kurang dari 1 | Data ditolak |
+| 7 | MAGE dengan level 61 | Data ditolak |
+| 8 | Data karakter valid | Karakter berhasil ditambahkan |
 
-### 3. Panel Tambahan
+---
 
-Panel statistik menggunakan GridLayout(2, 2).
+## Screenshot Aplikasi
 
-Layout ini dipilih karena informasi statistik terdiri
-dari empat bagian yang perlu ditampilkan secara teratur
-dalam dua baris dan dua kolom.
+### 1. Validasi Nama Kosong
 
-FlowLayout tidak dipilih karena posisi komponennya
-mengikuti aliran horizontal dan dapat berpindah baris
-ketika ruang tersedia berubah.
+### 2. Validasi Nama Duplikat
 
-### 4. Struktur Panel Bersarang
+Tambahkan screenshot ketika pengguna memasukkan nama karakter yang sudah terdaftar.
 
-MainPanel menjadi container utama aplikasi.
+### 3. Penambahan Karakter Berhasil
 
-HeaderPanel berisi judul dan StatisticsPanel.
-CharacterPanel berada di dalam ListWrapper yang
-kemudian dimasukkan ke JScrollPane.
-LegendPanel berada di EAST, sedangkan StatusPanel
-berada di SOUTH.
+Tambahkan screenshot ketika karakter berhasil ditambahkan dan muncul pada daftar karakter.
 
-Struktur ini memisahkan setiap bagian antarmuka
-agar lebih mudah dikembangkan.
+![Karakter Berhasil Ditambahkan](screenshots/OUTPUT TERMINAL SPRINT-6.png)
 
-### 5. Wireframe
+---
 
-Sisipkan gambar wireframe aplikasi di sini.
+## Analisis MVC
 
-### 6. Pengujian Responsive Layout
+Pada Sprint #6, aplikasi menerapkan validasi pada View dan Model.
 
-![alt text](<../../../../screenshots/TERMINAL OUTPUT SPRINT 5.png>)
+View bertanggung jawab memeriksa input pengguna dan memberikan pesan kesalahan secara langsung. Model bertanggung jawab menjaga aturan bisnis agar data yang tidak valid tidak dapat disimpan.
 
-### 7. Tabel Pengamatan Resize
+Pemisahan ini membuat aplikasi lebih aman, terstruktur, dan mudah dikembangkan.
 
-| Pengujian | Prediksi | Hasil |
-|---|---|---|
-| Ukuran awal | Semua panel terlihat | Isi panel tampil |
-| Jendela diperlebar | Area CENTER bertambah luas | Kartu mendapat ruang lebih luas |
-| Jendela diperkecil | Scrollbar muncul jika konten tidak muat | Scrollbar vertikal muncul |
+Dalam implementasi ini, ActionListener digunakan untuk menangani tombol submit. View juga memanggil CharacterManager secara langsung untuk menambahkan karakter. Pendekatan tersebut dipilih agar implementasi tetap sederhana, meskipun pada pengembangan berikutnya proses tersebut dapat dipindahkan ke Controller agar pemisahan MVC menjadi lebih baik.
 
-### 8. Analisis MVC
+---
 
-Pengaturan layout berada di package View karena
-layout merupakan bagian dari presentasi antarmuka.
+## Cara Menjalankan
 
-Model tetap mengelola data karakter dan aturan bisnis.
-View mengatur bagaimana data tersebut ditampilkan.
+1. Pastikan JDK 17 atau versi lebih baru sudah terpasang.
+2. Buka project menggunakan Visual Studio Code.
+3. Pastikan Extension Pack for Java sudah terpasang.
+4. Buka file Main.java.
+5. Jalankan program menggunakan tombol Run.
 
-Pemisahan ini membuat aplikasi lebih fleksibel
-dan mudah dikembangkan.
+---
 
-### 9. Google Docs
+## Developer
 
-Link Analisis TP12:
-
-[(https://docs.google.com/document/d/1Kxv-E4ZcHrXY8oa1qOW9hKyvnrYYd0IZRMDx6knVnew/edit?tab=t.0)]
+Universitas Prima Indonesia  
+Fakultas Sains dan Teknologi  
+Program Studi Sistem Informasi
