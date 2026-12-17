@@ -1,81 +1,43 @@
-# TP12 - Character Manager Sprint #5
+## TP12 — Character Manager Sprint #5 (Layout, UI Responsif & Analisis MVC)
 
-## Layout, UI Responsif & Analisis MVC
+### Wireframe
++---------------------------------------------------+
+| NORTH: Header "CHARACTER MANAGER"                 |
+|        Panel Statistik (GridLayout 2x2)           |
++------------------------------------+--------------+
+| CENTER: JScrollPane                | EAST:        |
+|  +--------------+ +--------------+ | ROLE LEGEND  |
+|  | Aria (MAGE)  | | Kael (WARR.) | | (BoxLayout   |
+|  | Lv/HP/ATK    | | Lv/HP/ATK    | |  Y_AXIS)     |
+|  +--------------+ +--------------+ | - WARRIOR (2)|
+|  | ... (8 kartu dalam grid 2 col)  | - MAGE (2)   |
+|  +--------------+ +--------------+ | - ARCHER (2) |
+|                                    | - ASSASSIN(2)|
++------------------------------------+--------------+
+| SOUTH: Character Manager is running         v0.5  |
++---------------------------------------------------+
+### Screenshot Aplikasi
+**Ukuran Awal:**
+![Ukuran Awal](screenshots/awal.png)
 
-### 1. Deskripsi
+**Jendela Dilebarkan:**
+![Jendela Dilebarkan](screenshots/lebar.png)
 
-Pada Sprint #5, aplikasi Character Manager dikembangkan
-dengan menggunakan BorderLayout, BoxLayout, GridLayout,
-dan JScrollPane.
+**Jendela Dikecilkan (Scrollbar Muncul):**
+![Jendela Dikecilkan](screenshots/kecil.png)
 
-Tujuan pengembangan ini adalah membuat tampilan aplikasi
-lebih responsif ketika ukuran jendela berubah.
-
-### 2. Implementasi Layout
-
-Aplikasi menggunakan empat wilayah BorderLayout:
-
-| Wilayah | Komponen | Fungsi |
+### Tabel Pengamatan Resize
+| Kondisi | Prediksi | Hasil |
 |---|---|---|
-| NORTH | Header dan statistik | Menampilkan judul dan statistik karakter |
-| CENTER | JScrollPane | Menampilkan daftar karakter |
-| EAST | Legend Panel | Menjelaskan warna berdasarkan role |
-| SOUTH | Status Bar | Menampilkan status dan versi aplikasi |
+| Ukuran awal | 8 kartu (grid 2 kolom), statistik, legenda 4 role, dan status bar tampil rapi | Sesuai, seluruh wilayah `BorderLayout` terlihat jelas |
+| Jendela dilebarkan | Area `CENTER` melebar mengikuti jendela, `EAST` tetap ramping, `NORTH` & `SOUTH` membentang penuh | Sesuai, proporsi tetap rapi dan tidak ada komponen yang tumpang tindih |
+| Jendela dikecilkan | `CENTER` menyusut dan scrollbar vertikal muncul otomatis | Sesuai, daftar kartu tetap bisa di-scroll tanpa memotong isi |
 
-### 3. Panel Tambahan
+### Struktur Panel Bersarang
+`MainWindow` menggunakan `BorderLayout` sebagai layout utama dengan empat wilayah terisi. Wilayah `NORTH` berisi panel pembungkus (`BorderLayout`) yang menampung header dan panel statistik `GridLayout(2, 2)`. Wilayah `CENTER` membungkus grid kartu 2 kolom (`GridLayout(0, 2)`) di dalam `BorderLayout.NORTH` panel pembungkus sebelum dimasukkan ke `JScrollPane` agar tinggi kartu tetap proporsional dan rapat ke atas saat jendela diperbesar. Sementara itu, wilayah `EAST` menggunakan `BoxLayout.Y_AXIS` dengan `strut` dan `glue` yang diturunkan dari `CharacterType.values()`, dan wilayah `SOUTH` menggunakan `BorderLayout` untuk menempatkan teks status di kiri dan `v0.5` di kanan.
 
-Panel statistik menggunakan GridLayout(2, 2).
+### Alasan Panel Tambahan & Layout yang Ditolak
+Panel tambahan yang dipilih adalah **panel statistik menggunakan `GridLayout(2, 2)`** di wilayah `NORTH` karena mampu menampilkan 4 informasi ringkas (Total Karakter, Rata-rata Level, jumlah Warrior, jumlah Mage) dengan ukuran sel seragam sehingga mudah dipindai. Layout yang ditolak untuk panel statistik ini adalah `FlowLayout` karena posisi label akan berpindah-pindah tidak teratur ketika ukuran jendela diubah.
 
-Layout ini dipilih karena informasi statistik terdiri
-dari empat bagian yang perlu ditampilkan secara teratur
-dalam dua baris dan dua kolom.
-
-FlowLayout tidak dipilih karena posisi komponennya
-mengikuti aliran horizontal dan dapat berpindah baris
-ketika ruang tersedia berubah.
-
-### 4. Struktur Panel Bersarang
-
-MainPanel menjadi container utama aplikasi.
-
-HeaderPanel berisi judul dan StatisticsPanel.
-CharacterPanel berada di dalam ListWrapper yang
-kemudian dimasukkan ke JScrollPane.
-LegendPanel berada di EAST, sedangkan StatusPanel
-berada di SOUTH.
-
-Struktur ini memisahkan setiap bagian antarmuka
-agar lebih mudah dikembangkan.
-
-### 5. Wireframe
-
-Sisipkan gambar wireframe aplikasi di sini.
-
-### 6. Pengujian Responsive Layout
-
-![alt text](<../../../../screenshots/TERMINAL OUTPUT SPRINT 5.png>)
-
-### 7. Tabel Pengamatan Resize
-
-| Pengujian | Prediksi | Hasil |
-|---|---|---|
-| Ukuran awal | Semua panel terlihat | Isi panel tampil |
-| Jendela diperlebar | Area CENTER bertambah luas | Kartu mendapat ruang lebih luas |
-| Jendela diperkecil | Scrollbar muncul jika konten tidak muat | Scrollbar vertikal muncul |
-
-### 8. Analisis MVC
-
-Pengaturan layout berada di package View karena
-layout merupakan bagian dari presentasi antarmuka.
-
-Model tetap mengelola data karakter dan aturan bisnis.
-View mengatur bagaimana data tersebut ditampilkan.
-
-Pemisahan ini membuat aplikasi lebih fleksibel
-dan mudah dikembangkan.
-
-### 9. Google Docs
-
-Link Analisis TP12:
-
-[(https://docs.google.com/document/d/1Kxv-E4ZcHrXY8oa1qOW9hKyvnrYYd0IZRMDx6knVnew/edit?tab=t.0)]
+### Link Analisis (Bagian D)
+*((https://docs.google.com/document/d/1Kxv-E4ZcHrXY8oa1qOW9hKyvnrYYd0IZRMDx6knVnew/edit?tab=t.0))*
