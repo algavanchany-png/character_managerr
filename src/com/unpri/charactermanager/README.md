@@ -1,22 +1,43 @@
-## TP8 — Character Manager Sprint #3 (MainWindow, Data Dinamis & Analisis MVC)
+## TP12 — Character Manager Sprint #5 (Layout, UI Responsif & Analisis MVC)
 
+### Wireframe
++---------------------------------------------------+
+| NORTH: Header "CHARACTER MANAGER"                 |
+|        Panel Statistik (GridLayout 2x2)           |
++------------------------------------+--------------+
+| CENTER: JScrollPane                | EAST:        |
+|  +--------------+ +--------------+ | ROLE LEGEND  |
+|  | Aria (MAGE)  | | Kael (WARR.) | | (BoxLayout   |
+|  | Lv/HP/ATK    | | Lv/HP/ATK    | |  Y_AXIS)     |
+|  +--------------+ +--------------+ | - WARRIOR (2)|
+|  | ... (8 kartu dalam grid 2 col)  | - MAGE (2)   |
+|  +--------------+ +--------------+ | - ARCHER (2) |
+|                                    | - ASSASSIN(2)|
++------------------------------------+--------------+
+| SOUTH: Character Manager is running         v0.5  |
++---------------------------------------------------+
 ### Screenshot Aplikasi
-**Sebelum perubahan data (5 karakter, Rata-rata Level: 13,80):**
-![Sebelum Perubahan Data](screenshots/sebelum.png)
+**Ukuran Awal:**
+![Ukuran Awal](screenshots/awal.png)
 
-**Sesudah perubahan data (Aria diganti Nora Level 25, Rata-rata Level naik menjadi 16,40):**
-![Sesudah Perubahan Data](screenshots/sesudah.png)
+**Jendela Dilebarkan:**
+![Jendela Dilebarkan](screenshots/lebar.png)
 
-### Alur Data (MVC)
-Pada aplikasi ini, `Main` bertugas sebagai titik masuk yang membuat objek `CharacterManager` (Model) dan mengisi daftar karakter awal. Objek `CharacterManager` tersebut kemudian dikirimkan ke `MainWindow` (View) di dalam `SwingUtilities.invokeLater()` agar antarmuka berjalan dengan aman pada Event Dispatch Thread (EDT). Di dalam `MainWindow`, data diambil dari `CharacterManager` lalu dirender secara dinamis ke komponen `JLabel` menggunakan perulangan (`for-each`), sementara nilai rata-rata level diambil langsung dari method `getAverageLevel()`. Pemisahan peran ini membuat tampilan otomatis mengikuti perubahan data di Model tanpa perlu menulis ulang komponen secara manual.
+**Jendela Dikecilkan (Scrollbar Muncul):**
+![Jendela Dikecilkan](screenshots/kecil.png)
 
-### Daftar Karakter & Alasan Pemilihan
-- **Aria (`MAGE`, Level 12):** Karakter tipe sihir dengan level menengah sebagai data dasar pada kondisi awal (*before*).
-- **Kael (`WARRIOR`, Level 15):** Karakter petarung garis depan dengan level seimbang untuk menjaga variasi tipe karakter.
-- **Lyra (`ARCHER`, Level 10):** Karakter jarak jauh dengan level terendah untuk menunjukkan rentang level yang beragam.
-- **Zane (`ASSASSIN`, Level 18):** Karakter dengan level tinggi pada kondisi awal untuk menyeimbangkan nilai rata-rata.
-- **Bram (`WARRIOR`, Level 14):** Karakter tambahan untuk memenuhi syarat minimal 5 karakter sekaligus melengkapi variasi kekuatan tim.
-- **Nora (`MAGE`, Level 25):** Karakter pengganti Aria pada kondisi *after* dengan level jauh lebih tinggi untuk membuktikan bahwa statistik Rata-rata Level otomatis berubah dari **13,80** menjadi **16,40**.
+### Tabel Pengamatan Resize
+| Kondisi | Prediksi | Hasil |
+|---|---|---|
+| Ukuran awal | 8 kartu (grid 2 kolom), statistik, legenda 4 role, dan status bar tampil rapi | Sesuai, seluruh wilayah `BorderLayout` terlihat jelas |
+| Jendela dilebarkan | Area `CENTER` melebar mengikuti jendela, `EAST` tetap ramping, `NORTH` & `SOUTH` membentang penuh | Sesuai, proporsi tetap rapi dan tidak ada komponen yang tumpang tindih |
+| Jendela dikecilkan | `CENTER` menyusut dan scrollbar vertikal muncul otomatis | Sesuai, daftar kartu tetap bisa di-scroll tanpa memotong isi |
+
+### Struktur Panel Bersarang
+`MainWindow` menggunakan `BorderLayout` sebagai layout utama dengan empat wilayah terisi. Wilayah `NORTH` berisi panel pembungkus (`BorderLayout`) yang menampung header dan panel statistik `GridLayout(2, 2)`. Wilayah `CENTER` membungkus grid kartu 2 kolom (`GridLayout(0, 2)`) di dalam `BorderLayout.NORTH` panel pembungkus sebelum dimasukkan ke `JScrollPane` agar tinggi kartu tetap proporsional dan rapat ke atas saat jendela diperbesar. Sementara itu, wilayah `EAST` menggunakan `BoxLayout.Y_AXIS` dengan `strut` dan `glue` yang diturunkan dari `CharacterType.values()`, dan wilayah `SOUTH` menggunakan `BorderLayout` untuk menempatkan teks status di kiri dan `v0.5` di kanan.
+
+### Alasan Panel Tambahan & Layout yang Ditolak
+Panel tambahan yang dipilih adalah **panel statistik menggunakan `GridLayout(2, 2)`** di wilayah `NORTH` karena mampu menampilkan 4 informasi ringkas (Total Karakter, Rata-rata Level, jumlah Warrior, jumlah Mage) dengan ukuran sel seragam sehingga mudah dipindai. Layout yang ditolak untuk panel statistik ini adalah `FlowLayout` karena posisi label akan berpindah-pindah tidak teratur ketika ukuran jendela diubah.
 
 ### Link Analisis (Bagian D)
-[Google Docs — JavaVisual_TP08 (Analisis GUI & MVC)](https://docs.google.com/document/d/1p6KTD57snoFnnNvFjcAUuYns6qx6DNTkyY5xwwQHlKk/edit?usp=sharing)
+*((https://docs.google.com/document/d/1Kxv-E4ZcHrXY8oa1qOW9hKyvnrYYd0IZRMDx6knVnew/edit?tab=t.0))*

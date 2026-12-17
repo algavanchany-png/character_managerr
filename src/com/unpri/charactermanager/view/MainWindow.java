@@ -1,9 +1,11 @@
 package com.unpri.charactermanager.view;
 
 import java.awt.BorderLayout;
-import java.awt.Font;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -12,61 +14,88 @@ import javax.swing.JScrollPane;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
+import com.unpri.charactermanager.model.CharacterType;
 
 public class MainWindow extends JFrame {
     private final CharacterManager manager;
-    private final JPanel listPanel;
-    private final JLabel avgLevelLabel;
 
     public MainWindow(CharacterManager manager) {
         this.manager = manager;
 
-        setTitle("Character Manager - Sprint #3");
-        setSize(450, 400);
+        setTitle("Character Manager v0.5");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout(8, 8));
 
-        // Judul atas
-        JLabel headerLabel = new JLabel("Daftar Karakter");
-        headerLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
-        headerLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
-        add(headerLabel, BorderLayout.NORTH);
+        // 1. NORTH: Header + Panel Statistik Tambahan (GridLayout 2x2)
+        JPanel northPanel = new JPanel(new BorderLayout(6, 6));
+        northPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 4, 8));
 
-        // Panel daftar karakter (dinamis pakai loop)
-        listPanel = new JPanel();
-        listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
-        listPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-        add(new JScrollPane(listPanel), BorderLayout.CENTER);
+        JLabel headerLabel = new JLabel("CHARACTER MANAGER");
+        northPanel.add(headerLabel, BorderLayout.NORTH);
 
-        // Panel bawah untuk statistik Rata-rata Level (Mini-Challenge)
-        JPanel footerPanel = new JPanel();
-        footerPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 10, 10));
-        avgLevelLabel = new JLabel();
-        avgLevelLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
-        footerPanel.add(avgLevelLabel);
-        add(footerPanel, BorderLayout.SOUTH);
+        JPanel statsPanel = new JPanel(new GridLayout(2, 2, 8, 4));
+        statsPanel.setBorder(BorderFactory.createTitledBorder("Statistik"));
+        statsPanel.add(new JLabel("Total Karakter: " + manager.getTotalCharacters()));
+        statsPanel.add(new JLabel(String.format("Rata-rata Level: %.2f", manager.getAverageLevel())));
+        statsPanel.add(new JLabel("Warrior: " + manager.countByType(CharacterType.WARRIOR)));
+        statsPanel.add(new JLabel("Mage: " + manager.countByType(CharacterType.MAGE)));
+        northPanel.add(statsPanel, BorderLayout.CENTER);
 
-        renderData();
-    }
+        add(northPanel, BorderLayout.NORTH);
 
-    private void renderData() {
-        listPanel.removeAll();
+        // 2. CENTER: Grid Kartu 2 Kolom dalam JScrollPane (taruh di NORTH panel pembungkus)
+        JPanel cardsGrid = new JPanel(new GridLayout(0, 2, 8, 8));
+        cardsGrid.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+
         ArrayList<Character> characters = manager.getAllCharacters();
-
         for (Character c : characters) {
-            JLabel item = new JLabel(
-                c.getName() + " | " + c.getType() + " | Level " + c.getLevel()
-            );
-            item.setBorder(BorderFactory.createEmptyBorder(4, 0, 4, 0));
-            listPanel.add(item);
+            JPanel card = new JPanel();
+            card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+            card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createEtchedBorder(),
+                BorderFactory.createEmptyBorder(8, 10, 8, 10)
+            ));
+
+            card.add(new JLabel(c.getName()));
+            card.add(Box.createVerticalStrut(2));
+            card.add(new JLabel("Role: " + c.getType()));
+            card.add(new JLabel("Level: " + c.getLevel()));
+            card.add(new JLabel("HP: " + c.getHitPoints()));
+            card.add(new JLabel("ATK: " + c.getAttackPower()));
+
+            cardsGrid.add(card);
         }
 
-        // Langsung panggil getAverageLevel() dari CharacterManager
-        double average = manager.getAverageLevel();
-        avgLevelLabel.setText(String.format("Rata-rata Level: %.2f", average));
+        JPanel scrollWrapper = new JPanel(new BorderLayout());
+        scrollWrapper.add(cardsGrid, BorderLayout.NORTH);
 
-        listPanel.revalidate();
-        listPanel.repaint();
+        JScrollPane scrollPane = new JScrollPane(scrollWrapper);
+        scrollPane.setPreferredSize(new Dimension(480, 280));
+        add(scrollPane, BorderLayout.CENTER);
+
+        // 3. EAST: Legenda Role dengan BoxLayout Y_AXIS, strut, glue, dari CharacterType.values()
+        JPanel legendPanel = new JPanel();
+        legendPanel.setLayout(new BoxLayout(legendPanel, BoxLayout.Y_AXIS));
+        legendPanel.setBorder(BorderFactory.createTitledBorder("ROLE LEGEND"));
+
+        for (CharacterType type : CharacterType.values()) {
+            JLabel roleLabel = new JLabel("- " + type.name() + " (" + manager.countByType(type) + ")");
+            legendPanel.add(roleLabel);
+            legendPanel.add(Box.createVerticalStrut(6));
+        }
+        legendPanel.add(Box.createVerticalGlue());
+
+        add(legendPanel, BorderLayout.EAST);
+
+        // 4. SOUTH: Status bar (teks kiri, "v0.5" kanan)
+        JPanel statusBar = new JPanel(new BorderLayout());
+        statusBar.setBorder(BorderFactory.createEmptyBorder(4, 8, 6, 8));
+        statusBar.add(new JLabel("Character Manager is running"), BorderLayout.WEST);
+        statusBar.add(new JLabel("v0.5"), BorderLayout.EAST);
+
+        add(statusBar, BorderLayout.SOUTH);
+
+        pack();
+        setLocationRelativeTo(null);
     }
 }
