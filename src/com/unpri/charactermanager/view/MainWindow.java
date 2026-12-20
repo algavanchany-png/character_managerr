@@ -1,5 +1,17 @@
 package com.unpri.charactermanager.view;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.util.ArrayList;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
@@ -7,6 +19,7 @@ import java.awt.*;
 import javax.swing.*;
 
 public class MainWindow extends JFrame {
+    private final CharacterManager manager;
 
     private final CharacterManager manager;
 
@@ -234,6 +247,7 @@ public class MainWindow extends JFrame {
 
     private JPanel createLegendPanel() {
 
+        // 3. EAST: Legenda Role dengan BoxLayout Y_AXIS, strut, glue, dari CharacterType.values()
         JPanel legendPanel = new JPanel();
         legendPanel.setLayout(new BoxLayout(legendPanel, BoxLayout.Y_AXIS));
         legendPanel.setBackground(AppTheme.BG_CARD);
@@ -254,9 +268,8 @@ public class MainWindow extends JFrame {
             roleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
             legendPanel.add(roleLabel);
-            legendPanel.add(Box.createVerticalStrut(12));
+            legendPanel.add(Box.createVerticalStrut(6));
         }
-
         legendPanel.add(Box.createVerticalGlue());
         legendPanel.setPreferredSize(new Dimension(150, 250));
 
