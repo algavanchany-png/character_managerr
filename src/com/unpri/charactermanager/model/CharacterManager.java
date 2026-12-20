@@ -1,57 +1,87 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class CharacterManager {
 
-    private final ArrayList<Character> characters;
+    private final List<Character> characters;
 
-    // Constructor
+    // =====================================
+    // CONSTRUCTOR
+    // =====================================
+
     public CharacterManager() {
+
         characters = new ArrayList<>();
     }
 
     // =====================================
-    // CREATE
+    // CHECK DUPLICATE NAME
     // =====================================
 
-    public boolean addCharacter(Character character) {
+    public boolean isNameTaken(String name) {
+
+        if (name == null) {
+            return false;
+        }
+
+        String searchName = name.trim();
+
+        for (Character character : characters) {
+
+            if (character.getName().equalsIgnoreCase(searchName)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // =====================================
+    // ADD CHARACTER
+    // =====================================
+
+    public void addCharacter(Character character) {
 
         if (character == null) {
             throw new IllegalArgumentException(
-                    "Character cannot be null."
+                    "Karakter tidak boleh kosong."
             );
         }
 
-        if (characters.contains(character)) {
-            System.out.println(
-                    "[REJECTED] Character " +
-                    character.getName() +
-                    " already exists."
+        if (isNameTaken(character.getName())) {
+            throw new IllegalArgumentException(
+                    "Nama karakter sudah terdaftar."
             );
-
-            return false;
         }
 
         characters.add(character);
 
         System.out.println(
-                "[SUCCESS] Character " +
-                character.getName() +
-                " added successfully."
+                "[SUCCESS] Character "
+                + character.getName()
+                + " added successfully."
         );
-
-        return true;
     }
 
     // =====================================
-    // READ
+    // GET CHARACTERS
+    // =====================================
+
+    public List<Character> getCharacters() {
+
+        return Collections.unmodifiableList(characters);
+    }
+
+    // =====================================
+    // FIND CHARACTER
     // =====================================
 
     public Character findByName(String name) {
 
-        if (name == null || name.trim().isEmpty()) {
+        if (name == null) {
             return null;
         }
 
@@ -65,17 +95,8 @@ public class CharacterManager {
         return null;
     }
 
-    public int getTotalCharacters() {
-        return characters.size();
-    }
-
-    // Return a defensive copy of character list
-    public ArrayList<Character> getAllCharacters() {
-        return new ArrayList<>(characters);
-    }
-
     // =====================================
-    // DELETE
+    // REMOVE CHARACTER
     // =====================================
 
     public boolean removeCharacter(String name) {
@@ -83,93 +104,18 @@ public class CharacterManager {
         Character character = findByName(name);
 
         if (character == null) {
-            System.out.println(
-                    "[FAILED] Character not found."
-            );
-
             return false;
         }
 
-        characters.remove(character);
-
-        System.out.println(
-                "[SUCCESS] Character " +
-                character.getName() +
-                " removed successfully."
-        );
-
-        return true;
+        return characters.remove(character);
     }
 
     // =====================================
-    // MINI CHALLENGE 1
-    // AVERAGE LEVEL
+    // TOTAL CHARACTERS
     // =====================================
 
-    public double getAverageLevel() {
+    public int getTotalCharacters() {
 
-        if (characters.isEmpty()) {
-            return 0.0;
-        }
-
-        int totalLevel = 0;
-
-        for (Character character : characters) {
-            totalLevel += character.getLevel();
-        }
-
-        return (double) totalLevel / characters.size();
-    }
-
-    // =====================================
-    // MINI CHALLENGE 2
-    // FIND BY TYPE
-    // =====================================
-
-    public ArrayList<Character> findByType(CharacterType type) {
-
-        ArrayList<Character> result = new ArrayList<>();
-
-        if (type == null) {
-            return result;
-        }
-
-        for (Character character : characters) {
-
-            if (character.getType() == type) {
-                result.add(character);
-            }
-        }
-
-        return result;
-    }
-
-    // =====================================
-    // CUSTOM FEATURE
-    // COUNT BY TYPE
-    // =====================================
-
-    /**
-     * Counts characters based on their type.
-     *
-     * @param type character type to count
-     * @return number of characters with the specified type
-     */
-    public int countByType(CharacterType type) {
-
-        if (type == null) {
-            return 0;
-        }
-
-        int count = 0;
-
-        for (Character character : characters) {
-
-            if (character.getType() == type) {
-                count++;
-            }
-        }
-
-        return count;
+        return characters.size();
     }
 }
